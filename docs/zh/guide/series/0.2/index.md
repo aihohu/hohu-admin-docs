@@ -10,7 +10,7 @@ description: 'HoHu 0.2全系统字段权限、受控升级恢复范围及配套�
 | 阅读任务                                       | 入口                                |
 | ---------------------------------------------- | ----------------------------------- |
 | 菜单与字段关系、六类用途、角色配置、激活和交付 | [全系统字段权限](field-policies.md) |
-| 版本、停写、迁移、CLI交接及恢复                | [升级与恢复](upgrade.md)            |
+| 版本、停写、迁移、CLI交接及恢复                | [安装、升级与恢复](upgrade.md)      |
 | 稳定手册与历史材料                             | [0.1手册与归档](../0.1/index.md)    |
 | 比较系列状态                                   | [文档系列目录](../index.md)         |
 
@@ -18,9 +18,9 @@ description: 'HoHu 0.2全系统字段权限、受控升级恢复范围及配套�
 
 ## 配套候选来源
 
-- [Backend固定源码](https://github.com/aihohu/hohu-admin/tree/1b6abcd85ae800047b72d97d15ff07b52a8aafd0)：`1b6abcd85ae800047b72d97d15ff07b52a8aafd0`，组件目标0.2.0。
-- [Web固定源码](https://github.com/aihohu/hohu-admin-web/tree/59c6b77d59481b9ad7dae1d95e2468a506ee990d)：`59c6b77d59481b9ad7dae1d95e2468a506ee990d`，组件目标0.2.0。
-- CLI使用已发布0.1.16进行人工受控交接；App/Desktop未纳入正式发布。
+- [Backend固定源码](https://github.com/aihohu/hohu-admin/tree/56557c76a0bb31535f75beddc0bcb369cce88391)：`56557c76a0bb31535f75beddc0bcb369cce88391`，组件目标0.2.0。
+- [Web固定源码](https://github.com/aihohu/hohu-admin-web/tree/82f28458d4dfd039da30377377e25746f39d53a0)：`82f28458d4dfd039da30377377e25746f39d53a0`，组件目标0.2.0。
+- 0.2.0 支持从空库独立安装。Compose 方案使用已发布的 CLI 0.1.16，先按[安装与恢复](upgrade.md)完成宿主交接。App 和 Desktop 未纳入本次组合。
 - 候选安装目标为linux/amd64、PG15/Redis7。最终镜像、平台、升级来源与文档快照须由正式不可变清单固定；当前没有0.2正式release.json下载入口，也没有main集成或生产部署声明。
 
 正式状态及不可变产物见[更新说明](../../reference/versions.md)。

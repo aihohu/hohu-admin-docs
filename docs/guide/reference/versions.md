@@ -9,7 +9,7 @@ Choose manuals in the [series directory](../series/index.md): [0.1 is maintained
 
 Before upgrading, read the target release notes for new features, behavior changes, database migrations and configuration updates.
 
-0.2 is an unreleased system field-permission candidate covering ordinary/relation objects, configuration/jobs, transfer/files, AI, audit and background delivery. See the [0.2 series](../series/0.2/index.md) for qualification, default denial and controlled installation/recovery. Combination acceptance is ongoing; no formal 0.2 immutable artifact or production upgrade authorization is established.
+The unreleased 0.2 candidate supports independent installation on an empty database. Roles can restrict selected fields or allow selected fields only. Contact data may be masked or hidden. Fixed protections still apply. See the [0.2 series](../series/0.2/index.md) for paired sources, first activation and recovery. The eventual immutable manifest will identify the released images and supported upgrade sources.
 
 | Component                 | Releases                                                                             |
 | ------------------------- | ------------------------------------------------------------------------------------ |

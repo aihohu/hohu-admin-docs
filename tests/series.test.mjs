@@ -61,17 +61,44 @@ test('legacy candidate links retain section anchors and point to one fixed-sourc
     const policy = await read('series/0.2/field-policies');
     for (const anchor of anchors.slice(0, 3)) assert.ok(policy.includes(`{#${anchor}}`));
     const upgrade = await read('series/0.2/upgrade');
-    assert.match(policy, /1b6abcd85ae800047b72d97d15ff07b52a8aafd0/);
     const overview = await read('series/0.2/index');
-    assert.match(overview, /59c6b77d59481b9ad7dae1d95e2468a506ee990d/);
-    assert.match(policy, /23/);
-    assert.match(policy, /250/);
-    assert.match(policy, /128/);
+    const backend = '56557c76a0bb31535f75beddc0bcb369cce88391';
+    const web = '82f28458d4dfd039da30377377e25746f39d53a0';
+    assert.ok(overview.includes(`hohu-admin/tree/${backend}`));
+    assert.ok(overview.includes(`hohu-admin-web/tree/${web}`));
+    assert.match(policy, prefix ? /23 个对象、250 个字段和 128 个动作/ : /23 objects, 250 fields and 128 actions/);
     assert.match(policy, /R_SUPER/);
+    assert.match(policy, /system:role:field-policy-view/);
+    assert.match(policy, /system:role:field-policy-edit/);
+    assert.match(policy, /system:role:menu-auth/);
+    assert.match(policy, /saveEffective/);
+    assert.match(policy, prefix ? /打开、预览和保存/ : /open, preview and save/);
+    assert.match(policy, /system:role:field-policy-activate/);
+    assert.match(policy, prefix ? /仅限制所选字段/ : /Restrict selected fields/);
+    assert.match(policy, prefix ? /仅允许所选字段/ : /Allow selected fields only/);
+    assert.match(policy, prefix ? /下次请求/ : /next request/);
+    assert.match(upgrade, /e020ac100006/);
+    assert.match(upgrade, /controlled_install prepare/);
+    assert.match(upgrade, /controlled_install resume/);
+    assert.match(upgrade, /hohu deploy --no-migrate/);
+    assert.match(upgrade, /--bootstrap/);
+    assert.match(upgrade, /--policy-web-commit/);
+    assert.match(upgrade, /--policy-web-directory/);
+    assert.match(upgrade, /--console-origin/);
+    assert.match(upgrade, /prepared-admission-closed/);
+    assert.doesNotMatch(overview + policy + upgrade, /e020f3b00001|controlled_install policy-prepare/);
+    const versions = await read('reference/versions');
+    assert.match(versions, prefix ? /独立安装/ : /independent installation/);
+    for (const page of [overview, policy, upgrade]) {
+      const links = [...page.matchAll(/github\.com\/aihohu\/hohu-admin(-web)?\/(?:blob|tree)\/([^/)]+)/g)];
+      assert.ok(links.length > 0);
+      for (const [, isWeb, revision] of links) {
+        assert.equal(revision, isWeb ? web : backend);
+      }
+    }
     assert.match(policy, /FIELD_TRANSFER_REGENERATE_REQUIRED/);
     assert.match(policy, /own-account/);
     for (const state of ['preparing', 'enforcing', 'frozen']) assert.ok(policy.includes(state));
-    assert.doesNotMatch(policy + upgrade, /blob\/(?:main|feat\/)/);
     assert.match(upgrade, /0\.1\.6/);
     assert.match(upgrade, /Ctrl\+C/);
     assert.match(upgrade, /epoch/);
