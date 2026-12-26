@@ -1,11 +1,11 @@
 ---
 title: '0.2 series: unreleased candidate'
-description: 'System field permissions, controlled upgrades, recovery boundaries and matching source revisions for HoHu 0.2.'
+description: 'Field permissions, independent installation, recovery and source revisions for the HoHu 0.2.1 candidate.'
 ---
 
 # 0.2 series: unreleased candidate
 
-**0.2 is not formally released.** The candidate covers system field permissions, transfer/files, AI/background delivery, controlled installation and consistent recovery. Combination acceptance is ongoing. Source availability and individual tests do not establish released artifacts or production upgrade commitments. 0.1 remains maintained without an EOL countdown.
+**0.2.1 is under evaluation.** Backend and Web have individual 0.2.0 releases. The 0.2 series has no published product manifest yet. Use the paired sources below and an empty database to evaluate 0.2.1. Maintenance continues for 0.1.
 
 | Task                                                                             | Guide                                         |
 | -------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -18,9 +18,9 @@ This directory maintains 0.2 changes and current operating boundaries. Other use
 
 ## Matching candidate sources
 
-- [Pinned Backend source](https://github.com/aihohu/hohu-admin/tree/56557c76a0bb31535f75beddc0bcb369cce88391): `56557c76a0bb31535f75beddc0bcb369cce88391`, component target 0.2.0.
-- [Pinned Web source](https://github.com/aihohu/hohu-admin-web/tree/82f28458d4dfd039da30377377e25746f39d53a0): `82f28458d4dfd039da30377377e25746f39d53a0`, component target 0.2.0.
-- Start 0.2.0 with an empty database. For Compose, use CLI 0.1.16 and follow the [host handoff](upgrade.md). This combination excludes App and Desktop.
-- The candidate targets linux/amd64 and PG15/Redis7. A formal immutable manifest must pin final images, platforms, upgrade sources and documentation. No formal 0.2 release.json is available, and this page makes no main-integration or production-deployment claim.
+- [Pinned Backend source](https://github.com/aihohu/hohu-admin/tree/0170cec9bbbf48e9456438849b4f408bede04f8e): `0170cec9bbbf48e9456438849b4f408bede04f8e`, component target 0.2.1.
+- [Pinned Web source](https://github.com/aihohu/hohu-admin-web/tree/e28e41ab92a51800c50e36cb753822a8fc784249): `e28e41ab92a51800c50e36cb753822a8fc784249`, component target 0.2.1.
+- 0.2.1 requires an independent installation on an empty database. For Docker Compose, use CLI 0.1.16 and follow the [host handoff](upgrade.md). App and Desktop are outside this scope.
+- The evaluation targets Linux amd64, PostgreSQL 15 and Redis 7. Each platform needs paired acceptance after the build. The formal product manifest will identify the images, supported platforms and documentation snapshot.
 
 See [release notes](../../reference/versions.md) for formal status and immutable artifacts.
