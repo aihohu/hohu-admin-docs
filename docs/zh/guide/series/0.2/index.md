@@ -1,11 +1,11 @@
 ---
 title: '0.2 系列：未发布候选'
-description: 'HoHu 0.2全系统字段权限、受控升级恢复范围及配套源码。'
+description: 'HoHu 0.2.1 候选的字段权限、空库安装、恢复边界与配套源码。'
 ---
 
 # 0.2 系列：未发布候选
 
-**0.2 尚未正式发布。** 当前候选覆盖全系统字段权限、传输文件、AI与后台交付，以及受控安装与一致恢复，仍在组合验收。源码存在和单项测试不能代替正式产物或生产升级承诺。0.1继续正常维护，未启动EOL。
+**0.2.1 正在验收。** Backend 和 Web 已分别发布 0.2.0 组件，尚无 0.2 系列正式产品清单。评估 0.2.1 时请使用下方配套源码和空库。0.1 继续正常维护。
 
 | 阅读任务                                       | 入口                                |
 | ---------------------------------------------- | ----------------------------------- |
@@ -18,9 +18,9 @@ description: 'HoHu 0.2全系统字段权限、受控升级恢复范围及配套�
 
 ## 配套候选来源
 
-- [Backend固定源码](https://github.com/aihohu/hohu-admin/tree/56557c76a0bb31535f75beddc0bcb369cce88391)：`56557c76a0bb31535f75beddc0bcb369cce88391`，组件目标0.2.0。
-- [Web固定源码](https://github.com/aihohu/hohu-admin-web/tree/82f28458d4dfd039da30377377e25746f39d53a0)：`82f28458d4dfd039da30377377e25746f39d53a0`，组件目标0.2.0。
-- 0.2.0 支持从空库独立安装。Compose 方案使用已发布的 CLI 0.1.16，先按[安装与恢复](upgrade.md)完成宿主交接。App 和 Desktop 未纳入本次组合。
-- 候选安装目标为linux/amd64、PG15/Redis7。最终镜像、平台、升级来源与文档快照须由正式不可变清单固定；当前没有0.2正式release.json下载入口，也没有main集成或生产部署声明。
+- [Backend 候选源码](https://github.com/aihohu/hohu-admin/tree/0170cec9bbbf48e9456438849b4f408bede04f8e)：`0170cec9bbbf48e9456438849b4f408bede04f8e`，组件目标0.2.1。
+- [Web 候选源码](https://github.com/aihohu/hohu-admin-web/tree/e28e41ab92a51800c50e36cb753822a8fc784249)：`e28e41ab92a51800c50e36cb753822a8fc784249`，组件目标0.2.1。
+- 0.2.1 仅支持空库独立安装。使用 Docker Compose 时，固定 CLI 0.1.16 并按[安装与恢复](upgrade.md)完成宿主交接。App 和 Desktop 不在本次范围内。
+- 候选验收目标为 Linux amd64、PostgreSQL 15 和 Redis 7。构建成功的平台仍需配对验收。实际交付镜像、支持平台和文档快照以正式产品清单为准。
 
 正式状态及不可变产物见[更新说明](../../reference/versions.md)。

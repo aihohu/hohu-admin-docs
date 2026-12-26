@@ -5,7 +5,7 @@ description: '全系统字段权限的对象范围、菜单与角色关系、六
 
 # 0.2 候选：全系统字段权限
 
-**0.2 尚未正式发布。** 本页描述当前开发候选的契约，最终产物与生产升级支持以[更新说明](../../reference/versions.md)及正式不可变清单为准。配套来源见[系列首页](index.md)，停写与恢复见[升级指南](upgrade.md)。App/Desktop 未纳入正式发布范围。
+**0.2.1 候选。** [系列首页](index.md)列出配套源码，[安装指南](upgrade.md)说明停写与恢复。发布状态见[更新说明](../../reference/versions.md)。App 和 Desktop 不在本次范围内。
 
 ## 范围与权限关系 {#策略怎样影响用户操作}
 
@@ -66,7 +66,7 @@ description: '全系统字段权限的对象范围、菜单与角色关系、六
 
 部署方还须提供绑定精确Backend构建、当前目录和全部入口验收证据的服务端资格。缺失或过期时可以修复候选，不能ready/activate。两步分别确认完整候选；候选、授权、目录或epoch变化使旧就绪水位失效。首次激活后不能退回旧兼容状态。未知提交结果保留requestId，只核对回执，不自动重提。切换登录身份清除草稿，旧对话框和迟到响应不能操作新身份的策略。
 
-API、封闭请求与资格格式见固定源码的[管理契约](https://github.com/aihohu/hohu-admin/blob/56557c76a0bb31535f75beddc0bcb369cce88391/docs/FIELD-POLICY-MANAGEMENT.md)及[存储契约](https://github.com/aihohu/hohu-admin/blob/56557c76a0bb31535f75beddc0bcb369cce88391/docs/FIELD-POLICY-STORAGE.md)。新管理协议的ID、版本与epoch均为十进制字符串；浏览器不能提交租户、actor或资格声明。
+API、封闭请求与资格格式见固定源码的[管理契约](https://github.com/aihohu/hohu-admin/blob/0170cec9bbbf48e9456438849b4f408bede04f8e/docs/FIELD-POLICY-MANAGEMENT.md)及[存储契约](https://github.com/aihohu/hohu-admin/blob/0170cec9bbbf48e9456438849b4f408bede04f8e/docs/FIELD-POLICY-STORAGE.md)。新管理协议的ID、版本与epoch均为十进制字符串；浏览器不能提交租户、actor或资格声明。
 
 ## 列表、关系、导入与下载 {#编辑、查询和下载}
 
@@ -77,6 +77,12 @@ API、封闭请求与资格格式见固定源码的[管理契约](https://github
 模板、导入预览、默认字段、匹配与最终写入共享登记契约。导出按当前读取与导出交集生成。错误文件、导出文件及旧链接的下载重新检查当前授权、来源和文件内容；收到 `FIELD_TRANSFER_REGENERATE_REQUIRED` 时，在当前授权下重新生成。登录后的受控下载不能被裸文件地址代替。
 
 ## AI、审计与后台 {#ai-与历史记录}
+
+### AI 创建用户（默认角色）
+
+从 0.2.1 起，普通后台与 AI 工具按相同规则检查新增字段。例如，未填写手机号时，无需手机号的新增权限。提交手机号仍会检查该字段的新增权限。分配默认角色和主部门也需要相应授权。AI 预览后、确认前发生撤权，原确认不能继续创建用户。重复确认成功的操作不会创建第二个账号。
+
+### 历史消息与交付
 
 模型上下文、工具预览、确认、执行、历史、缓存与最终结果交付都按登记用途和来源重验。确认前权限或epoch变化时需要重新预览；已经成功的业务不能因结果不可见而改判失败，结果未知也不能自动重做。模型叙述不替代工具卡与数据库事实。
 

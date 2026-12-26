@@ -5,7 +5,7 @@ description: 'Object coverage, menu and role boundaries, six purposes, candidate
 
 # 0.2 candidate: system field permissions
 
-**0.2 is not formally released.** This page describes the current development candidate. [Release notes](../../reference/versions.md) and the eventual immutable manifest determine released artifacts and production upgrade support. See the [series overview](index.md) for pinned sources and the [upgrade guide](upgrade.md) for shutdown and recovery. App/Desktop are outside the formal release scope.
+**0.2.1 candidate.** See the [series overview](index.md) for matching sources, the [installation guide](upgrade.md) for shutdown and recovery, and [release notes](../../reference/versions.md) for product status. App and Desktop are outside this scope.
 
 ## Coverage and authorization boundaries {#how-policies-affect-user-operations}
 
@@ -66,7 +66,7 @@ Initial setup and tenant maintenance use the same role entry. Preflight requires
 
 The deployment must also supply a server-owned qualification bound to the exact Backend build, catalog and complete surface evidence. Missing or expired qualification permits candidate repair but blocks ready/activate. Confirm both steps separately. Candidate, authority, catalog or epoch changes invalidate readiness. An enforced policy cannot revert to legacy compatibility. Preserve the request ID for an unknown outcome and check its receipt without resubmitting. Identity handoff clears drafts; old dialogs and late responses cannot act on the new identity.
 
-See the pinned [management contract](https://github.com/aihohu/hohu-admin/blob/56557c76a0bb31535f75beddc0bcb369cce88391/docs/FIELD-POLICY-MANAGEMENT.md) and [storage contract](https://github.com/aihohu/hohu-admin/blob/56557c76a0bb31535f75beddc0bcb369cce88391/docs/FIELD-POLICY-STORAGE.md) for APIs and qualification format. New management IDs, versions and epochs are decimal strings. A browser cannot supply tenant, actor or qualification assertions.
+See the pinned [management contract](https://github.com/aihohu/hohu-admin/blob/0170cec9bbbf48e9456438849b4f408bede04f8e/docs/FIELD-POLICY-MANAGEMENT.md) and [storage contract](https://github.com/aihohu/hohu-admin/blob/0170cec9bbbf48e9456438849b4f408bede04f8e/docs/FIELD-POLICY-STORAGE.md) for APIs and qualification format. New management IDs, versions and epochs are decimal strings. A browser cannot supply tenant, actor or qualification assertions.
 
 ## Lists, relations, import and downloads {#editing-querying-and-downloading}
 
@@ -77,6 +77,12 @@ The new Web submits actual changes. Every field carried by an old whole-object f
 Templates, import preview, defaults, matching and final writes use the registered contract. Export uses the current read/export intersection. Error files, exports and old download links recheck current authority, lineage and file contents. Regenerate under current permission when `FIELD_TRANSFER_REGENERATE_REQUIRED` is returned. A raw address cannot replace authenticated download.
 
 ## AI, audit and background delivery {#ai-and-historical-records}
+
+### AI user creation (default role)
+
+Starting with 0.2.1, the console and AI tool apply the same field checks when creating a user. Omitting the phone number requires no write permission for it. Submitting a number requires permission to set it. Assigning the default role and primary department still requires authorization. Permission revocation between preview and confirmation blocks the pending creation. Repeating a successful confirmation creates no duplicate account.
+
+### History and delivery
 
 Model context, tool preview, confirmation, execution, history, cache and final delivery recheck registered purpose and sources. Authority or epoch changes can require a new preview. A successful write does not become failed because its result is hidden; unknown outcomes must not be re-executed. Model prose does not replace tool cards or database facts.
 

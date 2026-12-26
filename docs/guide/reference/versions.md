@@ -5,11 +5,11 @@ description: 'Find HoHu component releases and review behavior changes, migratio
 
 # Release notes
 
-Choose manuals in the [series directory](../series/index.md): [0.1 is maintained](../series/0.1/index.md); [0.2 remains unreleased](../series/0.2/index.md).
+Choose a manual in the [series directory](../series/index.md). [0.1 remains supported](../series/0.1/index.md). [0.2.1 is a candidate](../series/0.2/index.md).
 
 Before upgrading, read the target release notes for new features, behavior changes, database migrations and configuration updates.
 
-The unreleased 0.2 candidate supports independent installation on an empty database. Roles can restrict selected fields or allow selected fields only. Contact data may be masked or hidden. Fixed protections still apply. See the [0.2 series](../series/0.2/index.md) for paired sources, first activation and recovery. The eventual immutable manifest will identify the released images and supported upgrade sources.
+**The 0.2.1 candidate** aligns user creation in the console and through AI. When creating a user with the default role and primary department, omitted optional fields no longer require write access. Submitted fields and relationships still require authorization. See [field permissions](../series/0.2/field-policies.md) and [installation and recovery](../series/0.2/upgrade.md).
 
 | Component                 | Releases                                                                             |
 | ------------------------- | ------------------------------------------------------------------------------------ |
@@ -25,12 +25,14 @@ This documentation covers the **0.1 product series**. Backend and Web releases u
 
 This page is the single maintained entry point for public product status. Component Releases retain component history; the [versioning policy](https://github.com/aihohu/hohu-admin/blob/main/docs/VERSIONING.md) defines the rules.
 
-| Component                     | Status as of 2026-10-24                                                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Product / Backend / Web 0.1.6 | Released; the non-overwritable product manifest is public and validated                                                 |
-| Docs                          | Maintained for the 0.1 series; the manifest pins the release-time snapshot, which later prose corrections do not change |
-| CLI                           | Independently versioned; 0.1.16 was tested with this product                                                            |
-| App / Desktop                 | Not formally released and outside this delivery                                                                         |
+| Component                     | Status                                                                                                                 |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Product 0.2.1                 | Candidate for independent installation on an empty database. Upgrades from 0.1.6 and 0.2.0 are unsupported.            |
+| Backend / Web 0.2.0           | The 0.2.0 components are available. The product manifest is pending.                                                   |
+| Product / Backend / Web 0.1.6 | Released with a verified, immutable product manifest.                                                                  |
+| Docs                          | Manuals are maintained by series. Each product manifest pins the documentation snapshot at release.                    |
+| CLI                           | Versioned separately. Product 0.1.6 was verified with CLI 0.1.16. The 0.2.1 candidate also uses only this CLI version. |
+| App / Desktop                 | Unreleased and outside the 0.2.1 candidate combination.                                                                |
 
 Product release and acceptance of a particular deployment are separate records. A later installation does not make the product release incomplete, and this page does not claim that every deployment has been tested. Later corrections update current guidance without replacing historical tags, images, evidence, or manifests.
 

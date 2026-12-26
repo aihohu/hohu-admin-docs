@@ -43,6 +43,33 @@ test('series identity follows registered paths, preserves language and never inv
   }
 });
 
+test('0.2.1 candidate distinguishes component releases, installation and user creation in both languages', async () => {
+  for (const prefix of ['', 'zh/']) {
+    const read = path => readFile(new URL(`../docs/${prefix}guide/${path}.md`, import.meta.url), 'utf8');
+    const versions = await read('reference/versions');
+    const index = await read('series/index');
+    const overview = await read('series/0.2/index');
+    const upgrade = await read('series/0.2/upgrade');
+    const policy = await read('series/0.2/field-policies');
+    for (const page of [versions, index, overview, upgrade, policy]) {
+      assert.match(page, /0\.2\.1/);
+      assert.doesNotMatch(page, /releases\/download\/v0\.2\.[01]\/release\.json/);
+    }
+    assert.match(versions, prefix ? /0\.2\.0 组件已发布/ : /0\.2\.0 components are available/);
+    assert.match(versions, prefix ? /产品清单尚未发布/ : /product manifest is pending/);
+    assert.match(index, prefix ? /0\.2\.1 候选/ : /0\.2\.1 candidate/);
+    assert.match(
+      upgrade,
+      prefix ? /不支持从 0\.1\.6 或 0\.2\.0 升级/ : /does not support upgrades from 0\.1\.6 or 0\.2\.0/
+    );
+    assert.match(upgrade, /0\.1\.16/);
+    assert.match(upgrade, /manual_digest_override/);
+    assert.match(policy, prefix ? /AI 创建用户（默认角色）/ : /AI user creation \(default role\)/);
+    assert.match(policy, prefix ? /主部门/ : /primary department/);
+    assert.match(policy, prefix ? /撤权/ : /revocation/);
+  }
+});
+
 test('legacy candidate links retain section anchors and point to one fixed-source candidate manual', async () => {
   for (const prefix of ['', 'zh/']) {
     const read = path => readFile(new URL(`../docs/${prefix}guide/${path}.md`, import.meta.url), 'utf8');
@@ -62,8 +89,8 @@ test('legacy candidate links retain section anchors and point to one fixed-sourc
     for (const anchor of anchors.slice(0, 3)) assert.ok(policy.includes(`{#${anchor}}`));
     const upgrade = await read('series/0.2/upgrade');
     const overview = await read('series/0.2/index');
-    const backend = '56557c76a0bb31535f75beddc0bcb369cce88391';
-    const web = '82f28458d4dfd039da30377377e25746f39d53a0';
+    const backend = '0170cec9bbbf48e9456438849b4f408bede04f8e';
+    const web = 'e28e41ab92a51800c50e36cb753822a8fc784249';
     assert.ok(overview.includes(`hohu-admin/tree/${backend}`));
     assert.ok(overview.includes(`hohu-admin-web/tree/${web}`));
     assert.match(policy, prefix ? /23 个对象、250 个字段和 128 个动作/ : /23 objects, 250 fields and 128 actions/);
